@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="World Clock — live time in cities around the world, UTC offsets and day/night at a glance.">
+<title>World Clock</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="badge">🌍 World time · Updates every second</span>
+<h1>World <span>Clock</span></h1>
+<p>Live time in cities around the world, with UTC offset and difference from your clock.<br><em>Giờ trực tiếp ở các thành phố trên thế giới, kèm chênh lệch so với giờ của bạn.</em></p>
+<div class="stats">
+<div class="stat"><b id="statLocal">—</b><span>your time</span></div>
+<div class="stat"><b id="statZone">—</b><span>your time zone</span></div>
+<div class="stat"><b id="statCities">0</b><span>cities shown</span></div>
+<div class="stat"><b id="statDay">0</b><span>in daytime now</span></div>
+</div>
+</header>
+<main>
+<section class="card">
+<div class="controls">
+<div class="field"><label for="searchInput">Search city</label>
+<input type="search" id="searchInput" placeholder="Tokyo, London, New York…"></div>
+<div class="field"><label for="zoneSelect">Add a time zone</label>
+<select id="zoneSelect"></select></div>
+<div class="field"><label for="hourFormat">Hour format</label>
+<select id="hourFormat"><option value="24" selected>24-hour</option><option value="12">12-hour (AM/PM)</option></select></div>
+</div>
+<div class="btn-row">
+<button class="btn primary" id="addBtn" type="button">＋ Add city</button>
+<button class="btn" id="copyBtn" type="button">Copy all times</button>
+<button class="btn" id="resetBtn" type="button">Reset list</button>
+</div>
+<p class="muted" id="copyNote"></p>
+</section>
+<section class="card">
+<h2>Cities</h2>
+<div class="grid" id="cityGrid"></div>
+<p class="muted">Times use your browser's built-in IANA time-zone data, so daylight-saving changes are handled automatically. Your city list is saved only in this browser.</p>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
